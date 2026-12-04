@@ -2,6 +2,8 @@
 
 
 
-## Za što je korišteno
+## Korišteni alati
+- Claude (Anthropic)
 
+## Za što je korišteno
 - 'CMakeLists.txt': prvu verziju napisao Claude
