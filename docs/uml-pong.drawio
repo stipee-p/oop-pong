@@ -1,0 +1,145 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="UML Pong" id="pong-uml">
+    <mxGraphModel dx="1319" dy="946" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="700" background="#000000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Renderer" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;childLayout=stackLayout;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=13;fillColor=#0b1020;swimlaneFillColor=#0b1020;strokeColor=#60a5fa;fontColor=#e5e7eb;strokeWidth=2;" value="Renderer" vertex="1">
+          <mxGeometry height="82" width="160" x="360" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="Renderer_attr" parent="Renderer" style="text;strokeColor=#60a5fa;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;fontColor=#9ca3af;fontSize=11;whiteSpace=wrap;html=1;overflow=hidden;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="26" width="160" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Renderer_met" parent="Renderer" style="text;strokeColor=#60a5fa;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;fontColor=#9ca3af;fontSize=11;whiteSpace=wrap;html=1;overflow=hidden;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="26" width="160" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="Window" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;childLayout=stackLayout;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=13;fillColor=#0b1020;swimlaneFillColor=#0b1020;strokeColor=#2dd4bf;fontColor=#e5e7eb;strokeWidth=2;" value="Window" vertex="1">
+          <mxGeometry height="82" width="160" x="130" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="Window_attr" parent="Window" style="text;strokeColor=#2dd4bf;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;fontColor=#9ca3af;fontSize=11;whiteSpace=wrap;html=1;overflow=hidden;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="26" width="160" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Window_met" parent="Window" style="text;strokeColor=#2dd4bf;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;fontColor=#9ca3af;fontSize=11;whiteSpace=wrap;html=1;overflow=hidden;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="26" width="160" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="Game" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;childLayout=stackLayout;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=13;fillColor=#0b1020;swimlaneFillColor=#0b1020;strokeColor=#d36bf0;fontColor=#e5e7eb;strokeWidth=2;" value="Game" vertex="1">
+          <mxGeometry height="82" width="160" x="620" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="Game_attr" parent="Game" style="text;strokeColor=#d36bf0;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;fontColor=#9ca3af;fontSize=11;whiteSpace=wrap;html=1;overflow=hidden;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="26" width="160" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Game_met" parent="Game" style="text;strokeColor=#d36bf0;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;fontColor=#9ca3af;fontSize=11;whiteSpace=wrap;html=1;overflow=hidden;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="26" width="160" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="Level" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;childLayout=stackLayout;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=13;fillColor=#0b1020;swimlaneFillColor=#0b1020;strokeColor=#f472b6;fontColor=#e5e7eb;strokeWidth=2;" value="Level" vertex="1">
+          <mxGeometry height="82" width="160" x="1040" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="Level_attr" parent="Level" style="text;strokeColor=#f472b6;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;fontColor=#9ca3af;fontSize=11;whiteSpace=wrap;html=1;overflow=hidden;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="26" width="160" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Level_met" parent="Level" style="text;strokeColor=#f472b6;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;fontColor=#9ca3af;fontSize=11;whiteSpace=wrap;html=1;overflow=hidden;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="26" width="160" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="Paddle" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;childLayout=stackLayout;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=13;fillColor=#0b1020;swimlaneFillColor=#0b1020;strokeColor=#22d3ee;fontColor=#e5e7eb;strokeWidth=2;" value="Paddle" vertex="1">
+          <mxGeometry height="82" width="160" x="155" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="Paddle_attr" parent="Paddle" style="text;strokeColor=#22d3ee;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;fontColor=#9ca3af;fontSize=11;whiteSpace=wrap;html=1;overflow=hidden;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="26" width="160" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Paddle_met" parent="Paddle" style="text;strokeColor=#22d3ee;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;fontColor=#9ca3af;fontSize=11;whiteSpace=wrap;html=1;overflow=hidden;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="26" width="160" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="PowerUp" parent="1" style="swimlane;fontStyle=3;align=center;verticalAlign=middle;startSize=44;horizontal=1;childLayout=stackLayout;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=13;fillColor=#0b1020;swimlaneFillColor=#0b1020;strokeColor=#facc15;fontColor=#e5e7eb;strokeWidth=2;" value="«abstract»&lt;br&gt;PowerUp" vertex="1">
+          <mxGeometry height="96" width="160" x="620" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="PowerUp_attr" parent="PowerUp" style="text;strokeColor=#facc15;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;fontColor=#9ca3af;fontSize=11;whiteSpace=wrap;html=1;overflow=hidden;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="26" width="160" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="PowerUp_met" parent="PowerUp" style="text;strokeColor=#facc15;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;fontColor=#9ca3af;fontSize=11;whiteSpace=wrap;html=1;overflow=hidden;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="26" width="160" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="Ball" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;childLayout=stackLayout;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=13;fillColor=#0b1020;swimlaneFillColor=#0b1020;strokeColor=#fb923c;fontColor=#e5e7eb;strokeWidth=2;" value="Ball" vertex="1">
+          <mxGeometry height="82" width="160" x="940" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="Ball_attr" parent="Ball" style="text;strokeColor=#fb923c;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;fontColor=#9ca3af;fontSize=11;whiteSpace=wrap;html=1;overflow=hidden;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="26" width="160" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Ball_met" parent="Ball" style="text;strokeColor=#fb923c;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;fontColor=#9ca3af;fontSize=11;whiteSpace=wrap;html=1;overflow=hidden;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="26" width="160" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="PlayerPaddle" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;childLayout=stackLayout;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=13;fillColor=#0b1020;swimlaneFillColor=#0b1020;strokeColor=#4ade80;fontColor=#e5e7eb;strokeWidth=2;" value="PlayerPaddle" vertex="1">
+          <mxGeometry height="82" width="160" x="60" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="PlayerPaddle_attr" parent="PlayerPaddle" style="text;strokeColor=#4ade80;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;fontColor=#9ca3af;fontSize=11;whiteSpace=wrap;html=1;overflow=hidden;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="26" width="160" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="PlayerPaddle_met" parent="PlayerPaddle" style="text;strokeColor=#4ade80;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;fontColor=#9ca3af;fontSize=11;whiteSpace=wrap;html=1;overflow=hidden;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="26" width="160" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="AiPaddle" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;childLayout=stackLayout;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=13;fillColor=#0b1020;swimlaneFillColor=#0b1020;strokeColor=#a78bfa;fontColor=#e5e7eb;strokeWidth=2;" value="AiPaddle" vertex="1">
+          <mxGeometry height="82" width="160" x="250" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="AiPaddle_attr" parent="AiPaddle" style="text;strokeColor=#a78bfa;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;fontColor=#9ca3af;fontSize=11;whiteSpace=wrap;html=1;overflow=hidden;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="26" width="160" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="AiPaddle_met" parent="AiPaddle" style="text;strokeColor=#a78bfa;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;fontColor=#9ca3af;fontSize=11;whiteSpace=wrap;html=1;overflow=hidden;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="26" width="160" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="LongerPaddle" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;childLayout=stackLayout;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=13;fillColor=#0b1020;swimlaneFillColor=#0b1020;strokeColor=#818cf8;fontColor=#e5e7eb;strokeWidth=2;" value="LongerPaddle" vertex="1">
+          <mxGeometry height="82" width="160" x="520" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="LongerPaddle_attr" parent="LongerPaddle" style="text;strokeColor=#818cf8;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;fontColor=#9ca3af;fontSize=11;whiteSpace=wrap;html=1;overflow=hidden;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="26" width="160" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="LongerPaddle_met" parent="LongerPaddle" style="text;strokeColor=#818cf8;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;fontColor=#9ca3af;fontSize=11;whiteSpace=wrap;html=1;overflow=hidden;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="26" width="160" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="BallSpeedChange" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;childLayout=stackLayout;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=13;fillColor=#0b1020;swimlaneFillColor=#0b1020;strokeColor=#84cc16;fontColor=#e5e7eb;strokeWidth=2;" value="BallSpeedChange" vertex="1">
+          <mxGeometry height="82" width="160" x="720" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="BallSpeedChange_attr" parent="BallSpeedChange" style="text;strokeColor=#84cc16;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;fontColor=#9ca3af;fontSize=11;whiteSpace=wrap;html=1;overflow=hidden;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="26" width="160" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="BallSpeedChange_met" parent="BallSpeedChange" style="text;strokeColor=#84cc16;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;fontColor=#9ca3af;fontSize=11;whiteSpace=wrap;html=1;overflow=hidden;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="26" width="160" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="PlayerPaddle" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#d1d5db;strokeWidth=1.5;fontColor=#d1d5db;labelBackgroundColor=#050816;exitX=0.5;exitY=0;entryX=0.5;entryY=1;endArrow=block;endFill=0;endSize=14;" target="Paddle" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="AiPaddle" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#d1d5db;strokeWidth=1.5;fontColor=#d1d5db;labelBackgroundColor=#050816;exitX=0.5;exitY=0;entryX=0.5;entryY=1;endArrow=block;endFill=0;endSize=14;" target="Paddle" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="LongerPaddle" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#d1d5db;strokeWidth=1.5;fontColor=#d1d5db;labelBackgroundColor=#050816;exitX=0.5;exitY=0;entryX=0.5;entryY=1;endArrow=block;endFill=0;endSize=14;" target="PowerUp" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="BallSpeedChange" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#d1d5db;strokeWidth=1.5;fontColor=#d1d5db;labelBackgroundColor=#050816;exitX=0.5;exitY=0;entryX=0.5;entryY=1;endArrow=block;endFill=0;endSize=14;" target="PowerUp" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="Game" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#d1d5db;strokeWidth=1.5;fontColor=#d1d5db;labelBackgroundColor=#050816;exitX=0.5;exitY=1;entryX=0.5;entryY=0;startArrow=diamond;startFill=1;startSize=16;endArrow=none;" target="Ball" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="Game" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#d1d5db;strokeWidth=1.5;fontColor=#d1d5db;labelBackgroundColor=#050816;exitX=0.5;exitY=1;entryX=0.5;entryY=0;startArrow=diamond;startFill=1;startSize=16;endArrow=none;" target="Paddle" value="2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="Game" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#d1d5db;strokeWidth=1.5;fontColor=#d1d5db;labelBackgroundColor=#050816;exitX=0.5;exitY=1;entryX=0.5;entryY=0;startArrow=diamond;startFill=1;startSize=16;endArrow=none;" target="PowerUp" value="0..*">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="Game" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#d1d5db;strokeWidth=1.5;fontColor=#d1d5db;labelBackgroundColor=#050816;exitX=1;exitY=0.5;entryX=0;entryY=0.5;startArrow=diamond;startFill=1;startSize=16;endArrow=none;" target="Level" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="Renderer" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#d1d5db;strokeWidth=1.5;fontColor=#d1d5db;labelBackgroundColor=#050816;exitX=0;exitY=0.5;entryX=1;entryY=0.5;startArrow=diamond;startFill=1;startSize=16;endArrow=none;" target="Window" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="Renderer" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#d1d5db;strokeWidth=1.5;fontColor=#d1d5db;labelBackgroundColor=#050816;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=open;endFill=0;endSize=10;" target="Game" value="crta">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="PowerUp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#d1d5db;strokeWidth=1.5;fontColor=#d1d5db;labelBackgroundColor=#050816;exitX=0;exitY=0.5;entryX=1;entryY=0.5;endArrow=open;endFill=0;endSize=10;dashed=1;" target="Paddle" value="djeluje na">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="PowerUp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#d1d5db;strokeWidth=1.5;fontColor=#d1d5db;labelBackgroundColor=#050816;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=open;endFill=0;endSize=10;dashed=1;" target="Ball" value="djeluje na">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
