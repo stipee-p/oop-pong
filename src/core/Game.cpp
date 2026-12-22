@@ -8,13 +8,21 @@ Game::Game(float sirina, float visina)
 
 void Game::Update(int smjerLijevi, int smjerDesni) {
     if (Gotovo()) return;
-    // TODO redom:
-    // 1. lijevi_.Pomakni(smjerLijevi, visina_);  isto za desni_
-    // 2. Gol g = ball_.Update(sirina_, visina_);
-    // 3. ako ball_.Sudar(lijevi_) -> ball_.PostaviSmjerX(+1)
-    //    ako ball_.Sudar(desni_)  -> ball_.PostaviSmjerX(-1)
-    // 4. ako je g == Gol::Desno -> bodoviL_++ i ball_.Reset(sirina_/2, visina_/2)
-    //    ako je g == Gol::Lijevo -> bodoviD_++ i isto Reset
+    lijevi_.Pomakni(smjerLijevi, visina_);
+    desni_.Pomakni(smjerDesni, visina_);
+
+    const Gol gol = ball_.Update(sirina_, visina_);
+
+    if (ball_.Sudar(lijevi_)) ball_.PostaviSmjerX(+1);
+    if (ball_.Sudar(desni_)) ball_.PostaviSmjerX(-1);
+
+    if (gol == Gol::Desno) {
+        bodoviL_++;
+        ball_.Reset(sirina_ / 2, visina_ / 2);
+    } else if (gol == Gol::Lijevo) {
+        bodoviD_++;
+        ball_.Reset(sirina_ / 2, visina_ / 2);
+    }
 }
 
 bool Game::Gotovo() const { return bodoviL_ >= 5 || bodoviD_ >= 5; }

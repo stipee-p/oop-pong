@@ -18,7 +18,8 @@ Prva konfiguracija moze trajati nekoliko minuta jer CMake sam preuzima raylib. Z
 
 ## Kontrole
 
-(Jos nije moguce.)
+Lijevi igrac: W i S
+Desni igrac: Strelica gore i strelica dolje
 
 ## Ovisnosti
 

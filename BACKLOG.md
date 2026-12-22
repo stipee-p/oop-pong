@@ -16,7 +16,7 @@ Biljeske: Prozor je u klasi Window (RAII). Ovo je kostur oznacen tagom pitch1.
  
 Prioritet: 2
 Procjena: S
-Status: u izradi
+Status: gotovo
  
 Kako demonstrirati: Pokrenuti igru. Loptica se sama krece i odbija se od gornjeg i donjeg ruba prozora.
  
@@ -26,7 +26,7 @@ Biljeske: Klasa Ball u core/. Brzina je zadana po frameu (ciljani 60 FPS). Kad l
  
 Prioritet: 3
 Procjena: S
-Status: u izradi
+Status: gotovo
  
 Kako demonstrirati: Pokrenuti igru. Lijevi reket se pomice tipkama W/S, a desni strelicama gore/dolje. Nijedan reket ne izlazi izvan prozora.
  
@@ -36,7 +36,7 @@ Biljeske: Klasa Paddle u core/ ne zna za tipkovnicu. Tipke cita view/Input i Gam
  
 Prioritet: 4
 Procjena: S
-Status: u izradi
+Status: gotovo
  
 Kako demonstrirati: Pokrenuti igru i pomaknuti reket pred lopticu. Loptica se odbija od reketa i mijenja smjer. Ne "zalijepi" se za reket.
  
@@ -46,7 +46,7 @@ Biljeske: Sudar kruga i pravokutnika racunamo sami u core/ (bez raylib funkcija)
  
 Prioritet: 5
 Procjena: M
-Status: u izradi
+Status: gotovo
  
 Kako demonstrirati: Pustiti lopticu da prode iza reketa. Bod se pribroji suprotnom igracu, rezultat je prikazan, a loptica krece iz sredine. Kad netko dode do 5 bodova, prikazuje se kraj igre.
  
@@ -56,7 +56,7 @@ Biljeske: Od ove stavke igra je igriva za dva igraca.
  
 Prioritet: 6
 Procjena: M
-Status: u izradi
+Status: gotovo
  
 Kako demonstrirati: Pokazati strukturu direktorija: nijedna datoteka u core/ ne ukljucuje raylib.h. Window (RAII) i Renderer nalaze se u view/. Igra radi jednako kao prije.
  

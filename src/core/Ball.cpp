@@ -14,20 +14,20 @@ Gol Ball::Update(float sirina, float visina) {
 }
 
 bool Ball::Sudar(const Paddle& reket) const {
-    // TODO: najbliža točka reketa središtu kruga:
-    //   najbliziX = std::clamp(x_, reket.X(), reket.X() + reket.Sirina());
-    //   najbliziY = std::clamp(y_, reket.Y(), reket.Y() + reket.Visina());
-    // pa udaljenost: dx = x_ - najbliziX, dy = y_ - najbliziY
-    // sudar je ako je dx*dx + dy*dy <= radius_*radius_
+    const float najbliziX = std::clamp(x_, reket.X(), reket.X() + reket.Sirina());
+    const float najbliziY = std::clamp(y_, reket.Y(), reket.Y() + reket.Visina());
+    const float dx = x_ - najbliziX;
+    const float dy = y_ - najbliziY;
+    return dx * dx + dy * dy <= radius_ * radius_;
 }
 
 void Ball::PostaviSmjerX(int smjer) {
-    // TODO: brzinaX_ neka bude po iznosu ista, ali predznak smjera (+1 ili -1)
-    // (iznos dobiješ s std::abs, trebat će #include <cmath>)
+    brzinaX_ = std::abs(brzinaX_) * static_cast<float>(smjer);
 }
 
 void Ball::Reset(float x, float y) {
-    // TODO: x_ i y_ na dane vrijednosti (po želji nasumičan smjer kasnije)
+    x_ = x;
+    y_ = y;
 }
 
 float Ball::X() const { return x_; }
