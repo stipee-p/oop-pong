@@ -32,3 +32,13 @@ void Renderer::Crtaj(const Game& game) const {
         DrawText(tekst, s / 2 - 220, v / 2 - 20, 40, WHITE);
     }
 }
+
+void Renderer::CrtajIzbornik() const {
+    ClearBackground(Color{20, 160, 133, 255});
+    DrawText("PONG", 500, 180, 120, WHITE);
+    DrawText("Enter: pocetak igre", 400, 400, 40, WHITE);
+    DrawText("Lijevi igrac: W / S", 400, 480, 30, WHITE);
+    DrawText("Desni igrac: strelice gore / dolje", 400, 520, 30, WHITE);
+    DrawText("Pobjednik je tko prvi dode do 5 bodova", 400, 600, 30, WHITE);
+    DrawText("Esc: izlaz", 400, 660, 30, WHITE);
+}

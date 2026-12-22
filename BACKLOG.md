@@ -48,7 +48,7 @@ Prioritet: 5
 Procjena: M
 Status: gotovo
  
-Kako demonstrirati: Pustiti lopticu da prode iza reketa. Bod se pribroji suprotnom igracu, rezultat je prikazan, a loptica krece iz sredine. Kad netko dode do 5 bodova, prikazuje se kraj igre.
+Kako demonstrirati: Pustiti lopticu da prode iza reketa. Bod se pribroji suprotnom igracu, rezultat je prikazan, a loptica krece iz sredine. Kad netko dode do 5 bodova, igra staje i prikazuje se pobjednik.
  
 Biljeske: Od ove stavke igra je igriva za dva igraca.
  
@@ -142,22 +142,32 @@ Kako demonstrirati: Pokrenuti razinu s preprekama. Prepreke su nacrtane na teren
  
 Biljeske: Level sadrzi Obstacle objekte. Sudar loptice i prepreke koristi istu funkciju sudara kao i reket.
  
-## B15: Turnir protiv sve jacih protivnika i glavni izbornik
+## B15: Glavni izbornik i ekran kraja
  
 Prioritet: 15
-Procjena: M
-Status: nije pocelo
+Procjena: S
+Status: gotovo
  
-Kako demonstrirati: Pokrenuti igru. Glavni izbornik nudi: igra za dva igraca, igra protiv racunala, turnir, ljestvica i izlaz. U turniru se igra niz mecevi protiv sve jacih protivnika (npr. pracenje s pogreskom, pracenje, predvidanje s pogreskom, predvidanje).
+Kako demonstrirati: Pokrenuti igru. Prikazuje se izbornik s naslovom i uputama, a Enter pokrece igru. Kad netko dode do 5 bodova, prikazuje se pobjednik uz odbrojavanje od 5 sekundi, nakon cega se igra vraca u izbornik (Enter preskace cekanje).
  
-Biljeske: Klasa Tournament vodi niz mecevi i bira protivnika. Izbornik je jednostavan ekran u view/.
+Biljeske: Ekrani (izbornik, igra, kraj) su stanje prikaza u main.cpp i ne ulaze u core/. Izbornik se kasnije prosiruje opcijama za turnir i ljestvicu (B16 i B17).
  
-## B16: Ljestvica najboljih rezultata
+## B16: Turnir protiv sve jacih protivnika
  
 Prioritet: 16
 Procjena: M
 Status: nije pocelo
  
+Kako demonstrirati: U izborniku odabrati turnir. Igra se niz mecevi protiv sve jacih protivnika (npr. pracenje s pogreskom, pracenje, predvidanje s pogreskom, predvidanje). Nakon pobjede dolazi sljedeci protivnik, a nakon poraza turnir zavrsava.
+ 
+Biljeske: Klasa Tournament vodi niz mecevi i bira protivnika. Dodaje novu opciju u izbornik iz B15.
+ 
+## B17: Ljestvica najboljih rezultata
+ 
+Prioritet: 17
+Procjena: M
+Status: nije pocelo
+ 
 Kako demonstrirati: Zavrsiti turnir i upisati ime. Rezultat se pojavi na ljestvici, a ljestvica ostaje spremljena i nakon ponovnog pokretanja igre.
  
-Biljeske: Klasa Leaderboard sprema najboljih 5 rezultata u tekstualnu datoteku i cita ih pri pokretanju.
+Biljeske: Klasa Leaderboard sprema najboljih 5 rezultata u tekstualnu datoteku i cita ih pri pokretanju. Prikazuje se kao opcija u izborniku.

@@ -1,5 +1,7 @@
 #include "core/Ball.h"
 #include <algorithm>   // za std::clamp
+#include <random>
+#include <cmath>
 
 Ball::Ball(float x, float y, float radius, float brzinaX, float brzinaY)
     : x_(x), y_(y), radius_(radius), brzinaX_(brzinaX), brzinaY_(brzinaY) {}
