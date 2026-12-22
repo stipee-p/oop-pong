@@ -1,121 +1,163 @@
 # Backlog: Pong
-
-Pong je 2D igra za jednog igraca protiv racunalnog protivnika, napisana u C++-u s bibliotekom raylib 5.5. Igrac pomice svoj reket strelicama i odbija lopticu, a AI reket prati lopticu. Igra se do zadanog broja bodova. Uz osnovnu igru dodani su power-upovi (duzi reket, brza/sporija loptica, vise loptica, zid iza reketa, obrnute kontrole) i razine s rastucom tezinom AI-ja. Logika igre odvojena je od prikaza (core/ i view/), a resursi raylib biblioteke drze se u RAII klasama.
-
+ 
+Pong je 2D igra za dva igraca (ili igraca protiv racunala), napisana u C++-u s bibliotekom raylib 5.5. Osnovna igra: dva igraca upravljaju reketima (W/S i strelice gore/dolje), loptica se odbija, a pobjednik je tko prvi dode do 5 bodova. Zatim se dodaje racunalni protivnik s vise taktika (posebne klase sa zajednickim suceljem), power-upovi koji traju odredeno vrijeme (hijerarhija klasa), razine s preprekama ucitane iz datoteke, turnir protiv sve jacih racunalnih protivnika i ljestvica najboljih rezultata. Opseg je prosiren prema dogovoru s profesoricom (Pong uz dodatke). Logika igre nalazi se u core/ i ne ovisi o raylib-u, a prikaz i ulaz u view/. Resursi raylib biblioteke drze se u RAII klasama.
+ 
 ## B01: Kostur (CMake, prozor, nacrtani reketi i loptica)
-
+ 
 Prioritet: 1
 Procjena: S
 Status: gotovo
-
+ 
 Kako demonstrirati: Prevesti projekt CMakeom i pokrenuti. Otvara se prozor u kojem su nacrtani teren sa sredisnjom crtom, dva reketa i loptica.
-
+ 
 Biljeske: Prozor je u klasi Window (RAII). Ovo je kostur oznacen tagom pitch1.
-
+ 
 ## B02: Kretanje loptice i odbijanje od gornjeg i donjeg ruba
-
+ 
 Prioritet: 2
 Procjena: S
-Status: nije pocelo
-
+Status: u izradi
+ 
 Kako demonstrirati: Pokrenuti igru. Loptica se sama krece i odbija se od gornjeg i donjeg ruba prozora.
-
-Biljeske: Kretanje ovisi o proteklom vremenu (delta time), a ne o broju frameova.
-
-## B03: Reket igraca
-
+ 
+Biljeske: Klasa Ball u core/. Brzina je zadana po frameu (ciljani 60 FPS). Kad loptica prode lijevi ili desni rub, Ball::Update vraca tko je dobio gol, a bodove vodi Game.
+ 
+## B03: Dva reketa za dva igraca
+ 
 Prioritet: 3
 Procjena: S
-Status: nije pocelo
-
-Kako demonstrirati: Pokrenuti igru i strelicama gore/dolje pomicati lijevi reket. Reket ne izlazi izvan prozora.
-
-Biljeske: Nema.
-
+Status: u izradi
+ 
+Kako demonstrirati: Pokrenuti igru. Lijevi reket se pomice tipkama W/S, a desni strelicama gore/dolje. Nijedan reket ne izlazi izvan prozora.
+ 
+Biljeske: Klasa Paddle u core/ ne zna za tipkovnicu. Tipke cita view/Input i Game-u salje smjer (-1, 0 ili 1).
+ 
 ## B04: Sudar loptice i reketa
-
+ 
 Prioritet: 4
 Procjena: S
-Status: nije pocelo
-
-Kako demonstrirati: Pokrenuti igru i pomaknuti reket pred lopticu. Loptica se odbija od reketa i mijenja smjer.
-
-Biljeske: Nema.
-
-## B05: AI reket koji prati lopticu
-
+Status: u izradi
+ 
+Kako demonstrirati: Pokrenuti igru i pomaknuti reket pred lopticu. Loptica se odbija od reketa i mijenja smjer. Ne "zalijepi" se za reket.
+ 
+Biljeske: Sudar kruga i pravokutnika racunamo sami u core/ (bez raylib funkcija). Nakon sudara smjer se postavlja prema van od reketa.
+ 
+## B05: Bodovanje, prikaz rezultata i kraj meca
+ 
 Prioritet: 5
-Procjena: S
-Status: nije pocelo
-
-Kako demonstrirati: Pokrenuti igru. Desni reket sam prati lopticu.
-
-Biljeske: Od ove stavke igra je igriva.
-
-## B06: Bodovanje, prikaz rezultata i kraj igre
-
+Procjena: M
+Status: u izradi
+ 
+Kako demonstrirati: Pustiti lopticu da prode iza reketa. Bod se pribroji suprotnom igracu, rezultat je prikazan, a loptica krece iz sredine. Kad netko dode do 5 bodova, prikazuje se kraj igre.
+ 
+Biljeske: Od ove stavke igra je igriva za dva igraca.
+ 
+## B06: Razdvajanje logike i prikaza (core/ i view/)
+ 
 Prioritet: 6
 Procjena: M
-Status: nije pocelo
-
-Kako demonstrirati: Pustiti lopticu da prode iza reketa. Bod se pribroji suprotnoj strani i rezultat je prikazan. Kad netko dosegne zadani broj bodova, prikazuje se kraj igre.
-
-Biljeske: Nema.
-
-## B07: Razdvajanje logike i prikaza (core/ i view/)
-
+Status: u izradi
+ 
+Kako demonstrirati: Pokazati strukturu direktorija: nijedna datoteka u core/ ne ukljucuje raylib.h. Window (RAII) i Renderer nalaze se u view/. Igra radi jednako kao prije.
+ 
+Biljeske: Game ne zna za Renderer, Renderer samo cita stanje iz Game.
+ 
+## B07: Racunalni protivnik: sucelje AiStrategy i strategija pracenja
+ 
 Prioritet: 7
 Procjena: M
 Status: nije pocelo
-
-Kako demonstrirati: Pokazati strukturu direktorija: klase u core/ ne ukljucuju raylib.h. Igra radi jednako kao prije.
-
-Biljeske: Logika igre koristi samo standardnu biblioteku, a raylib se koristi samo za prikaz i ulaz.
-
-## B08: Osnovna klasa PowerUp i prvi power-up (duzi reket)
-
+ 
+Kako demonstrirati: Odabrati igru protiv racunala. Desni reket sam prati lopticu.
+ 
+Biljeske: AiStrategy je apstraktna klasa (sucelje) koja vraca kamo reket treba ici. AiPaddle nasljeduje Paddle i drzi jednu strategiju. Prva strategija je TrackingStrategy (prati y loptice).
+ 
+## B08: Dodatne AI taktike: predvidanje putanje i namjerna pogreska
+ 
 Prioritet: 8
 Procjena: M
 Status: nije pocelo
-
-Kako demonstrirati: Pokrenuti igru. Na terenu se pojavi power-up, a kad ga igrac pokupi, njegov reket postaje duzi na ograniceno vrijeme.
-
-Biljeske: PowerUp je apstraktna klasa s virtualnim metodama, a konkretni power-upovi je nasljeduju (polimorfizam).
-
-## B09: Power-upovi: brza/sporija loptica, vise loptica
-
+ 
+Kako demonstrirati: Pokrenuti igru s razlicitim strategijama. PredictiveStrategy ceka lopticu na mjestu gdje ce stici, ukljucujuci odbijanje od gornjeg i donjeg ruba. MistakeStrategy povremeno namjerno promasi.
+ 
+Biljeske: Sve strategije implementiraju isto sucelje, pa se mogu zamijeniti bez izmjene AiPaddle.
+ 
+## B09: Hijerarhija PowerUp s trajanjem i prvi power-up (duzi reket)
+ 
 Prioritet: 9
 Procjena: M
 Status: nije pocelo
-
-Kako demonstrirati: Pokupiti power-up. Loptica se ubrza ili uspori, odnosno na terenu se pojavi vise loptica.
-
-Biljeske: Nema.
-
-## B10: Power-upovi: zid iza reketa, obrnute kontrole
-
+ 
+Kako demonstrirati: Pokrenuti igru. Svakih 8 do 12 sekundi na terenu se pojavi power-up. Kad ga pokupi igrac koji je zadnji dodirnuo lopticu, njegov reket je duzi 8 sekundi, a zatim se vrati na staru duljinu.
+ 
+Biljeske: PowerUp je apstraktna klasa s virtualnim metodama Primijeni i Ukloni te trajanjem. Game drzi aktivne power-upove u std::vector<std::unique_ptr<PowerUp>>. Vrijeme (dt) ulazi u Game kao parametar, jer logika ne smije zvati raylib.
+ 
+## B10: Power-upovi: kraci reket i promjena brzine loptice
+ 
 Prioritet: 10
-Procjena: M
+Procjena: S
 Status: nije pocelo
-
-Kako demonstrirati: Pokupiti power-up. Iza reketa se pojavi zid koji odbija lopticu i drugi power up gdje se protivniku obrnu kontrole.
-
-Biljeske: Nema.
-
-## B11: Razine (tezina AI-ja raste, brzina loptice)
-
+ 
+Kako demonstrirati: Pokupiti power-up ShorterPaddle: protivnikov reket je kraci 8 sekundi. Pokupiti BallSpeedChange: loptica je 6 sekundi brza (ili sporija).
+ 
+Biljeske: Svaki power-up je nova klasa koja nasljeduje PowerUp.
+ 
+## B11: Power-up: vise loptica
+ 
 Prioritet: 11
 Procjena: M
 Status: nije pocelo
-
-Kako demonstrirati: Pobijediti u prvoj razini. Pocinje sljedeca u kojoj je loptica brza, a AI reket bolji.
-
-Biljeske: Nema.
-
-## B12: Izbornik i zvukovi (samo ako stignemo)
-
-Prioritet: 12 | Procjena: M | Status: nije pocelo
-
-Kako demonstrirati: Pri pokretanju prikazuje se izbornik s opcijom "Nova igra", a odbijanje loptice i bodovi imaju zvuk.
-
-Biljeske: Radi se samo ako ostane vremena.
+ 
+Kako demonstrirati: Pokupiti power-up MultiBall. Na terenu se 10 sekundi nalaze dvije dodatne loptice, a gol se broji za svaku.
+ 
+Biljeske: Game umjesto jedne loptice drzi std::vector<Ball>.
+ 
+## B12: Power-upovi: obrnute kontrole i zid iza reketa
+ 
+Prioritet: 12
+Procjena: M
+Status: nije pocelo
+ 
+Kako demonstrirati: Pokupiti power-up ReverseControls: protivniku su 6 sekundi zamijenjeni smjerovi gore i dolje. Pokupiti BackWall: iza reketa se pojavi zid koji jednom odbije lopticu.
+ 
+Biljeske: Sa ovom stavkom hijerarhija ima 6 vrsta power-upova.
+ 
+## B13: Razine ucitane iz datoteke
+ 
+Prioritet: 13
+Procjena: M
+Status: nije pocelo
+ 
+Kako demonstrirati: Pobijediti u prvoj razini. Ucita se sljedeca iz datoteke (levels/razina2.txt) s vecom brzinom loptice i jacim protivnikom.
+ 
+Biljeske: Klasa Level cita tekstualnu datoteku: svaki znak je jedna celija, "." je prazno, a "#" prepreka. Greske pri citanju rjesavaju se iznimkama.
+ 
+## B14: Prepreke u razinama
+ 
+Prioritet: 14
+Procjena: M
+Status: nije pocelo
+ 
+Kako demonstrirati: Pokrenuti razinu s preprekama. Prepreke su nacrtane na terenu, a loptica se odbija od njih.
+ 
+Biljeske: Level sadrzi Obstacle objekte. Sudar loptice i prepreke koristi istu funkciju sudara kao i reket.
+ 
+## B15: Turnir protiv sve jacih protivnika i glavni izbornik
+ 
+Prioritet: 15
+Procjena: M
+Status: nije pocelo
+ 
+Kako demonstrirati: Pokrenuti igru. Glavni izbornik nudi: igra za dva igraca, igra protiv racunala, turnir, ljestvica i izlaz. U turniru se igra niz mecevi protiv sve jacih protivnika (npr. pracenje s pogreskom, pracenje, predvidanje s pogreskom, predvidanje).
+ 
+Biljeske: Klasa Tournament vodi niz mecevi i bira protivnika. Izbornik je jednostavan ekran u view/.
+ 
+## B16: Ljestvica najboljih rezultata
+ 
+Prioritet: 16
+Procjena: M
+Status: nije pocelo
+ 
+Kako demonstrirati: Zavrsiti turnir i upisati ime. Rezultat se pojavi na ljestvici, a ljestvica ostaje spremljena i nakon ponovnog pokretanja igre.
+ 
+Biljeske: Klasa Leaderboard sprema najboljih 5 rezultata u tekstualnu datoteku i cita ih pri pokretanju.

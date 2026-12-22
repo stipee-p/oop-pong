@@ -1,27 +1,22 @@
 
 #include <raylib.h>
 
-class Window {
-public:
-    Window(int w, int h, const char* title) { InitWindow(w, h, title); SetTargetFPS(60); }
-    ~Window() { CloseWindow(); }
-    Window(const Window&) = delete;
-    Window& operator=(const Window&) = delete;
-    bool ShouldClose() const { return WindowShouldClose(); }
-};
+
+
+#include "core/Game.h"
+#include "view/Window.h"
+#include "view/Renderer.h"
+#include "view/Input.h"
 
 int main() {
     Window window(1200, 800, "Pong");
-    const Color tamnoZelena = {20, 160, 133, 255};
-    const Color zuta = {243, 213, 91, 255};
+    Game game(1200, 800);
+    Renderer renderer;
 
     while (!window.ShouldClose()) {
+        game.Update(LijeviSmjer(), DesniSmjer());
         BeginDrawing();
-        ClearBackground(tamnoZelena);
-        DrawLine(600, 0, 600, 800, WHITE);
-        DrawRectangle(10, 340, 25, 120, WHITE);
-        DrawRectangle(1165, 340, 25, 120, WHITE);
-        DrawCircle(600, 400, 20, zuta);
+        renderer.Crtaj(game);
         EndDrawing();
     }
     return 0;

@@ -12,5 +12,7 @@ FetchContent_Declare(raylib
 set(BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(raylib)
 
-add_executable(pong src/main.cpp)
+file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.cpp)
+add_executable(pong ${SOURCES})
+target_include_directories(pong PRIVATE src)
 target_link_libraries(pong PRIVATE raylib)
